@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дашборд читателя - Лабораторная работа №8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .welcome-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .progress-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        .progress-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #ecf0f1;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            transition: width 0.5s ease;
+        }
+        .btn {
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-links a {
+            padding: 12px 25px;
+            background: #34495e;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .nav-links a:hover {
+            background: #2c3e50;
+        }
+        .reading-goal {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Личный кабинет читателя</h1>
+            <p>Добро пожаловать, {{ user.username }}! Здесь вы можете отслеживать свой прогресс чтения.</p>
+        </div>
+
+        <!-- Приветственная секция -->
+        <div class="welcome-section">
+            <h2>👋 Добро пожаловать в ваш читательский уголок!</h2>
+            <p>Здесь вы можете управлять своими книгами, отслеживать прогресс и ставить цели.</p>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.books_reading }}</div>
+                <div>Читаю сейчас</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.books_finished }}</div>
+                <div>Прочитано книг</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total_pages_read }}</div>
+                <div>Всего страниц</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.average_rating|floatformat:1 }}</div>
+                <div>Средняя оценка</div>
+            </div>
+        </div>
+
+        <!-- Цели чтения -->
+        <div class="reading-goal">
+            <h2>🎯 Цели чтения</h2>
+            <p>Поставьте себе цели и отслеживайте прогресс</p>
+            <div style="margin: 20px 0;">
+                <button class="btn" style="background: rgba(255,255,255,0.2);">📅 Годовой челлендж</button>
+                <button class="btn" style="background: rgba(255,255,255,0.2);">⭐ Цель по книгам</button>
+                <button class="btn" style="background: rgba(255,255,255,0.2);">📈 Прогресс страниц</button>
+            </div>
+        </div>
+
+<!-- Прогресс чтения -->
+<div class="progress-section">
+    <h2>📖 Текущее чтение</h2>
+    
+    {% if reading_progress %}
+        {% for progress in reading_progress %}
+        <div class="progress-item">
+            <h3>{{ progress.book.title }}</h3>
+            <p>Автор: {{ progress.book.author }}</p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" data-progress="{{ progress.progress_percentage }}"></div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                <span>Страница {{ progress.current_page }} из {{ progress.book.page_count|default:"?" }}</span>
+                <span style="color: #3498db; font-weight: bold;">{{ progress.progress_percentage }}%</span>
+            </div>
+            
+            <div style="margin-top: 15px;">
+                {% if not progress.is_finished %}
+                <button class="btn">📖 Продолжить чтение</button>
+                <button class="btn" style="background: #27ae60;">✅ Завершить</button>
+                {% else %}
+                <span style="color: #27ae60; font-weight: bold;">✓ Прочитана</span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <h3>📚 Вы еще не начали читать книги</h3>
+            <p>Начните свое чтение с нашего каталога!</p>
+            <a href="{% url 'lab8:book_catalog' %}" class="btn" style="margin-top: 15px;">
+                🔍 Найти книги
+            </a>
+        </div>
+    {% endif %}
+</div>
+        <!-- Рекомендации -->
+        <div style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <h2>🎁 Персональные рекомендации</h2>
+            <p>На основе ваших предпочтений и истории чтения</p>
+            
+            <div style="margin: 20px 0; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                <p style="color: #7f8c8d; text-align: center;">
+                    Система рекомендаций будет доступна после прочтения нескольких книг
+                </p>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="btn">🔄 Обновить рекомендации</button>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'lab8:book_catalog' %}">📚 Каталог книг</a>
+            <a href="{% url 'lab8:lab8_home' %}">🏠 На главную лабы 8</a>
+            <a href="{% url 'lab8:modern_ui_demo' %}">🎨 Modern UI</a>
+        </div>
+    </div>
+
+    <script>
+        // Анимация прогресс-баров
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+
+            // Загрузка дополнительной статистики через API
+            loadReaderStats();
+        });
+
+        async function loadReaderStats() {
+            try {
+                // Можно добавить загрузку дополнительной статистики через API
+                console.log('Загрузка статистики читателя...');
+            } catch (error) {
+                console.error('Ошибка загрузки статистики:', error);
+            }
+        }
+
+        // Обновление прогресса чтения
+        function updateReadingProgress(progressId, pages) {
+            alert(`📖 Прогресс обновлен! Прочитано ${pages} страниц.`);
+            // Здесь будет AJAX запрос к API
+        }
+    </script>
+</body>
+</html>

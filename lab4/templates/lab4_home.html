@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load i18n %}
+    <title>{% trans "Laboratory work №4 - Internationalization" %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+        .language-switcher {
+            background: #34495e;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        .language-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .language-form select {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: none;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid #3498db;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        .icon {
+            font-size: 1.5em;
+        }
+        .nav-links {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .nav-links a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .nav-links a:hover {
+            background: #2980b9;
+        }
+        .info-box {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .messages {
+            margin-bottom: 20px;
+        }
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 {% trans "Laboratory work №4 - Internationalization" %}</h1>
+            <p>{% trans "Study of methods for displaying data in different languages" %}</p>
+        </div>
+
+        <div class="language-switcher">
+            <div>
+                <strong>{% trans "Current language" %}:</strong> 
+                {% if current_language == 'ru' %}🇷🇺 Русский{% else %}🇺🇸 English{% endif %}
+            </div>
+            <form method="post" action="{% url 'lab4:set_language' %}" class="language-form">
+                {% csrf_token %}
+                {{ language_form.language }}
+                <button type="submit" style="padding: 8px 15px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    {% trans "Change language" %}
+                </button>
+            </form>
+        </div>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="grid">
+            <a href="{% url 'lab4:book_list' %}" class="card">
+                <h3><span class="icon">📚</span> {% trans "Book list" %}</h3>
+                <p>{% trans "View the list of books with internationalization support. Texts change based on selected language." %}</p>
+            </a>
+
+            <a href="{% url 'lab4:add_book' %}" class="card">
+                <h3><span class="icon">➕</span> {% trans "Add book" %}</h3>
+                <p>{% trans "Form for adding new books with internationalized labels and placeholders." %}</p>
+            </a>
+
+            <a href="{% url 'lab4:reader_profile' %}" class="card">
+                <h3><span class="icon">👤</span> {% trans "Reader profile" %}</h3>
+                <p>{% trans "Create reader profile with language preferences. System will remember your choice." %}</p>
+            </a>
+
+            <a href="{% url 'lab4:international_demo' %}" class="card">
+                <h3><span class="icon">🔧</span> {% trans "Internationalization demo" %}</h3>
+                <p>{% trans "Demonstration of different internationalization aspects: dates, numbers, strings." %}</p>
+            </a>
+        </div>
+
+        <div class="info-box">
+            <h3>📋 {% trans "About laboratory work" %}</h3>
+            <p>{% trans "This laboratory work demonstrates Django internationalization features:" %}</p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>{% trans "String translation" %}</strong> - {% trans "using gettext and translation files" %}</li>
+                <li><strong>{% trans "Form internationalization" %}</strong> - {% trans "labels, placeholders, error messages" %}</li>
+                <li><strong>{% trans "Date and number formatting" %}</strong> - {% trans "localized display based on language" %}</li>
+                <li><strong>{% trans "Language switching" %}</strong> - {% trans "dynamic language change without page reload" %}</li>
+                <li><strong>{% trans "Session-based preferences" %}</strong> - {% trans "remembering user language choice" %}</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>{% trans "Analog in Java" %}:</strong> ResourceBundle, Locale, MessageFormat</p>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'lab3:lab3_home' %}">← {% trans "Back to Lab 3" %}</a>
+            <a href="{% url 'index' %}">🏠 {% trans "Main site" %}</a>
+        </div>
+    </div>
+
+    <script>
+        // Автоматическая отправка формы при изменении языка
+        document.addEventListener('DOMContentLoaded', function() {
+            const languageSelect = document.querySelector('select[name="language"]');
+            if (languageSelect) {
+                languageSelect.addEventListener('change', function() {
+                    this.form.submit();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

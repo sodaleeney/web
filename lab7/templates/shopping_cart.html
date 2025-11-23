@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина покупок - Лабораторная работа №7</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .header { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .demo-section { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-control { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .btn { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #34495e; color: white; }
+        .nav-links { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+        .nav-links a { padding: 10px 20px; background: #34495e; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛒 Корзина покупок</h1>
+            <p>Практический пример работы с сессиями - данные сохраняются между запросами</p>
+        </div>
+
+        <!-- Форма добавления товара -->
+        <div class="demo-section">
+            <h2>➕ Добавить товар в корзину</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Название товара:</label>
+                    {{ form.product_name }}
+                </div>
+                <div class="form-group">
+                    <label>Цена:</label>
+                    {{ form.price }}
+                </div>
+                <div class="form-group">
+                    <label>Количество:</label>
+                    {{ form.quantity }}
+                </div>
+                <button type="submit" name="add_item" class="btn">➕ Добавить в корзину</button>
+            </form>
+        </div>
+
+        <!-- Содержимое корзины -->
+        <div class="demo-section">
+            <h2>📦 Содержимое корзины</h2>
+            {% if cart_items %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Цена</th>
+                        <th>Количество</th>
+                        <th>Сумма</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.product_name }}</td>
+                        <td>{{ item.price }} ₽</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.get_total_price }} ₽</td>
+                        <td>
+                            <form method="post" style="display: inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="item_id" value="{{ item.id }}">
+                                <button type="submit" name="remove_item" class="btn" style="background: #e74c3c;">🗑️ Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3"><strong>Итого:</strong></td>
+                        <td colspan="2"><strong>{{ total_price }} ₽</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+            
+            <form method="post" style="margin-top: 15px;">
+                {% csrf_token %}
+                <button type="submit" name="clear_cart" class="btn" style="background: #e74c3c;">🗑️ Очистить корзину</button>
+            </form>
+            {% else %}
+            <p>Корзина пуста</p>
+            {% endif %}
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'lab7:demo_sessions' %}">💾 Sessions Demo ←</a>
+            <a href="{% url 'lab7:lab7_home' %}">🏠 На главную лабы 7</a>
+            <a href="{% url 'lab7:message_board' %}">💬 Сообщения →</a>
+        </div>
+    </div>
+</body>
+</html>

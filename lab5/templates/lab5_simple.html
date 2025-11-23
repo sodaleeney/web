@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Лабораторная работа №5</title>
+</head>
+<body>
+    <h1>Лабораторная работа №5 - Работает!</h1>
+    <p>Студентов: {{ stats.total_students }}</p>
+    <p>Курсов: {{ stats.total_courses }}</p>
+    <p>Записей: {{ stats.total_enrollments }}</p>
+    
+    <a href="{% url 'lab5:student_list' %}">Студенты</a>
+    <a href="{% url 'lab5:jsp_demo' %}">JSP Демо</a>
+</body>
+</html>

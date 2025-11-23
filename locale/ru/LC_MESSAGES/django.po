@@ -1,0 +1,179 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Lab4 Internationalization\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 12:00+0300\n"
+"PO-Revision-Date: 2024-01-01 12:00+0300\n"
+"Last-Translator: Your Name <your@email.com>\n"
+"Language-Team: Russian <your@email.com>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
+"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Book title"
+msgstr "Название книги"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Have read"
+msgstr "Прочитана"
+
+msgid "Book"
+msgstr "Книга"
+
+msgid "Books"
+msgstr "Книги"
+
+msgid "Reader name"
+msgstr "Имя читателя"
+
+msgid "Country"
+msgstr "Страна"
+
+msgid "Preferred language"
+msgstr "Предпочитаемый язык"
+
+msgid "Reader"
+msgstr "Читатель"
+
+msgid "Readers"
+msgstr "Читатели"
+
+msgid "Enter book title"
+msgstr "Введите название книги"
+
+msgid "Enter author"
+msgstr "Введите автора"
+
+msgid "Enter book description"
+msgstr "Введите описание книги"
+
+msgid "Enter your name"
+msgstr "Введите ваше имя"
+
+msgid "Enter your country"
+msgstr "Введите вашу страну"
+
+msgid "Select language"
+msgstr "Выберите язык"
+
+msgid "Welcome to our international library!"
+msgstr "Добро пожаловать в нашу международную библиотеку!"
+
+msgid "Total books in library: {}"
+msgstr "Всего книг в библиотеке: {}"
+
+msgid "Book successfully added!"
+msgstr "Книга успешно добавлена!"
+
+msgid "Reader profile created! Language set: {}"
+msgstr "Профиль читателя создан! Язык установлен: {}"
+
+msgid "Language changed to {}"
+msgstr "Язык изменен на {}"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "English"
+msgstr "Английский"
+
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+msgid "Add book"
+msgstr "Добавить книгу"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "International Library"
+msgstr "Международная библиотека"
+
+msgid "Laboratory work №4 - Internationalization"
+msgstr "Лабораторная работа №4 - Интернационализация"
+
+msgid "Study of methods for displaying data in different languages"
+msgstr "Изучение способов отображения данных на различных языках"
+
+msgid "Book list"
+msgstr "Список книг"
+
+msgid "Reader profile"
+msgstr "Профиль читателя"
+
+msgid "Internationalization demo"
+msgstr "Демонстрация интернационализации"
+
+msgid "Current language"
+msgstr "Текущий язык"
+
+msgid "Change language"
+msgstr "Сменить язык"
+
+msgid "Date and time formatting"
+msgstr "Форматирование даты и времени"
+
+msgid "Number formatting"
+msgstr "Форматирование чисел"
+
+msgid "Translated strings"
+msgstr "Переведенные строки"
+
+msgid "Example number"
+msgstr "Пример числа"
+
+msgid "Current date"
+msgstr "Текущая дата"
+
+msgid "Main page"
+msgstr "Главная страница"
+
+msgid "Back to Lab 3"
+msgstr "Назад к Лабе 3"
+
+msgid "Main site"
+msgstr "Главный сайт"
+
+msgid "About laboratory work"
+msgstr "О лабораторной работе"
+
+msgid "String translation"
+msgstr "Перевод строк"
+
+msgid "Form internationalization"
+msgstr "Интернационализация форм"
+
+msgid "Date and number formatting"
+msgstr "Форматирование дат и чисел"
+
+msgid "Language switching"
+msgstr "Переключение языка"
+
+msgid "Session-based preferences"
+msgstr "Настройки на основе сессии"
+
+msgid "Analog in Java"
+msgstr "Аналог в Java"
+
+msgid "using gettext and translation files"
+msgstr "использование gettext и файлов перевода"
+
+msgid "labels, placeholders, error messages"
+msgstr "метки, placeholder-ы, сообщения об ошибках"
+
+msgid "localized display based on language"
+msgstr "локализованное отображение на основе языка"
+
+msgid "dynamic language change without page reload"
+msgstr "динамическое изменение языка без перезагрузки страницы"
+
+msgid "remembering user language choice"
+msgstr "запоминание выбора языка пользователем"

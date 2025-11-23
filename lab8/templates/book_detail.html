@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }} - Лабораторная работа №8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        .book-detail {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 768px) {
+            .book-detail {
+                grid-template-columns: 1fr;
+            }
+        }
+        .book-cover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4em;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .book-info {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .book-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .book-author {
+            font-size: 1.3em;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        .book-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .meta-label {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .meta-value {
+            color: #7f8c8d;
+        }
+        .price-section {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .price {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .btn {
+            padding: 15px 30px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #95a5a6;
+        }
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+        .reviews-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        .review-card {
+            border: 1px solid #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .review-rating {
+            color: #f39c12;
+            font-weight: bold;
+        }
+        .review-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            padding: 10px 20px;
+            background: #34495e;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .nav-links a:hover {
+            background: #2c3e50;
+        }
+        .rating-stars {
+            color: #f39c12;
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        .stat-badge {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📖 Детальная информация о книге</h1>
+        </div>
+
+        <div class="book-detail">
+            <!-- Обложка книги -->
+            <div class="book-cover">
+                📚
+            </div>
+
+            <!-- Информация о книге -->
+            <div class="book-info">
+                <h1 class="book-title">{{ book.title }}</h1>
+                <div class="book-author">Автор: {{ book.author }}</div>
+                
+                <div class="rating-stars">
+                    {% with rating=book_stats.avg_rating %}
+                    ★ {{ rating|default:"0.0"|floatformat:1 }}/5.0
+                    {% endwith %}
+                    <span style="color: #7f8c8d; font-size: 0.9em;">
+                        ({{ book_stats.review_count|default:0 }} отзывов)
+                    </span>
+                </div>
+
+                <div class="book-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Жанр</span>
+                        <span class="meta-value">{{ book.get_genre_display }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Год издания</span>
+                        <span class="meta-value">{{ book.publication_year }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">ISBN</span>
+                        <span class="meta-value">{{ book.isbn|default:"Не указан" }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Страниц</span>
+                        <span class="meta-value">{{ book.page_count|default:"Не указано" }}</span>
+                    </div>
+                </div>
+
+                <div class="price-section">
+                    <div class="price">{{ book.price }} ₽</div>
+                    <div style="font-size: 1.2em; margin-bottom: 15px;">
+                        {% if book.in_stock %}
+                            <span style="color: #27ae60;">✓ В наличии</span>
+                        {% else %}
+                            <span style="color: #e74c3c;">✗ Нет в наличии</span>
+                        {% endif %}
+                    </div>
+                    <button class="btn">🛒 Добавить в корзину</button>
+                    <button class="btn btn-secondary">❤️ В избранное</button>
+                </div>
+
+                <div style="margin-top: 25px;">
+                    <h3>Описание</h3>
+                    <p style="line-height: 1.6; margin-top: 10px; color: #2c3e50;">
+                        {{ book.description|default:"Описание отсутствует." }}
+                    </p>
+                </div>
+
+                <div style="margin-top: 20px; color: #7f8c8d; font-size: 0.9em;">
+                    Добавлено: {{ book.created_at|date:"d.m.Y" }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Отзывы -->
+        <div class="reviews-section">
+            <h2>💬 Отзывы читателей</h2>
+            
+            {% if reviews %}
+                {% for review in reviews %}
+                <div class="review-card">
+                    <div class="review-header">
+                        <strong>{{ review.reader.user.username }}</strong>
+                        <div class="review-rating">
+                            {% with ''|center:review.rating as range %}
+                            {% for _ in range %}★{% endfor %}
+                            {% endwith %}
+                            ({{ review.rating }}/5)
+                        </div>
+                    </div>
+                    <div class="review-title">{{ review.title }}</div>
+                    <p style="line-height: 1.6; color: #2c3e50;">{{ review.content }}</p>
+                    <div style="margin-top: 10px; color: #7f8c8d; font-size: 0.9em;">
+                        {{ review.created_at|date:"d.m.Y H:i" }}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div style="text-align: center; padding: 40px; color: #7f8c8d;">
+                    <h3>📝 Отзывов пока нет</h3>
+                    <p>Будьте первым, кто оставит отзыв об этой книге!</p>
+                </div>
+            {% endif %}
+<!-- Форма добавления отзыва -->
+<div style="margin-top: 30px; padding: 25px; background: #f8f9fa; border-radius: 10px;">
+    <h3>✍️ Оставить отзыв</h3>
+    <p style="margin: 10px 0; color: #7f8c8d;">
+        Поделитесь своим мнением о книге (требуется авторизация)
+    </p>
+    <a href="{% url 'lab8:reader_dashboard' %}" class="btn">📝 Написать отзыв</a>
+</div>
+
+        <!-- Похожие книги (можно добавить позже) -->
+        <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <h2>📚 Похожие книги</h2>
+            <p style="color: #7f8c8d; margin: 10px 0;">
+                Функционал рекомендаций будет реализован в следующих версиях
+            </p>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'lab8:book_catalog' %}">← Назад к каталогу</a>
+            <a href="{% url 'lab8:lab8_home' %}">🏠 На главную лабы 8</a>
+            <a href="{% url 'lab8:api_demo' %}">🔌 API Demo</a>
+        </div>
+    </div>
+
+    <script>
+        // Динамическое обновление рейтинга
+        document.addEventListener('DOMContentLoaded', function() {
+            // Можно добавить динамическую загрузку дополнительной информации через API
+            console.log('Детальная страница книги загружена');
+            
+            // Анимация появления элементов
+            const elements = document.querySelectorAll('.book-cover, .book-info, .reviews-section');
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    element.style.transition = 'all 0.6s ease';
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+
+        // Обработка действий с книгой
+        function addToCart() {
+            alert('📚 Книга добавлена в корзину!');
+        }
+
+        function addToFavorites() {
+            alert('❤️ Книга добавлена в избранное!');
+        }
+    </script>
+</body>
+</html>

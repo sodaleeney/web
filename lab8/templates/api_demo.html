@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Demo - Лабораторная работа №8</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .demo-section { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .endpoint { background: #2d3436; color: white; padding: 15px; border-radius: 8px; margin: 10px 0; }
+        .btn { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .response { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; max-height: 400px; overflow-y: auto; }
+        .nav-links { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+        .nav-links a { padding: 10px 20px; background: #34495e; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔌 REST API Демонстрация</h1>
+            <p>Тестирование API endpoints и работа с JSON данными</p>
+        </div>
+
+        <!-- API Endpoints -->
+        <div class="demo-section">
+            <h2>📚 API для работы с книгами</h2>
+            
+            <div class="endpoint">
+                <strong>GET</strong> /lab8/api/books/
+                <button class="btn" onclick="testEndpoint('books')">Тестировать</button>
+            </div>
+            
+            <div class="endpoint">
+                <strong>GET</strong> /lab8/api/books/1/
+                <button class="btn" onclick="testEndpoint('book_detail')">Тестировать</button>
+            </div>
+            
+            <div class="endpoint">
+                <strong>POST</strong> /lab8/api/books/
+                <button class="btn" onclick="testEndpoint('create_book')">Тестировать</button>
+            </div>
+        </div>
+
+        <!-- Отзывы -->
+        <div class="demo-section">
+            <h2>💬 API для работы с отзывами</h2>
+            
+            <div class="endpoint">
+                <strong>GET</strong> /lab8/api/reviews/
+                <button class="btn" onclick="testEndpoint('reviews')">Тестировать</button>
+            </div>
+            
+            <div class="endpoint">
+                <strong>POST</strong> /lab8/api/reviews/
+                <button class="btn" onclick="testEndpoint('create_review')">Тестировать</button>
+            </div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="demo-section">
+            <h2>📊 API статистики</h2>
+            
+            <div class="endpoint">
+                <strong>GET</strong> /lab8/api/statistics/
+                <button class="btn" onclick="testEndpoint('statistics')">Тестировать</button>
+            </div>
+        </div>
+
+        <!-- Результаты -->
+        <div class="demo-section">
+            <h2>📋 Результаты запросов</h2>
+            <div id="response" class="response">
+                Нажмите на кнопку "Тестировать" для выполнения запроса...
+            </div>
+        </div>
+
+        <!-- Информация об API -->
+        <div class="demo-section">
+            <h2>📚 Документация API</h2>
+            
+            <h3>Книги (Books):</h3>
+            <pre>
+GET /api/books/ - список книг
+GET /api/books/{id}/ - детали книги
+POST /api/books/ - создание книги
+PUT /api/books/{id}/ - обновление книги
+DELETE /api/books/{id}/ - удаление книги
+
+Параметры:
+?genre=fiction - фильтр по жанру
+?search=query - поиск по названию/автору
+?limit=20 - ограничение количества
+            </pre>
+            
+            <h3>Отзывы (Reviews):</h3>
+            <pre>
+GET /api/reviews/ - все отзывы
+GET /api/reviews/{book_id}/ - отзывы книги
+POST /api/reviews/ - создание отзыва
+
+Тело запроса (JSON):
+{
+    "book_id": 1,
+    "rating": 5,
+    "title": "Отличная книга!",
+    "content": "Очень понравилось..."
+}
+            </pre>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'lab8:lab8_home' %}">← На главную лабы 8</a>
+            <a href="{% url 'lab8:modern_ui_demo' %}">🎨 Modern UI →</a>
+        </div>
+    </div>
+
+    <script>
+        async function testEndpoint(type) {
+            const responseDiv = document.getElementById('response');
+            responseDiv.innerHTML = '⏳ Выполняется запрос...';
+            
+            try {
+                let url, options = { method: 'GET' };
+                
+                switch(type) {
+                    case 'books':
+                        url = '/lab8/api/books/?limit=5';
+                        break;
+                    case 'book_detail':
+                        url = '/lab8/api/books/1/';
+                        break;
+                    case 'create_book':
+                        url = '/lab8/api/books/';
+                        options = {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                title: 'Тестовая книга',
+                                author: 'Тестовый автор',
+                                genre: 'fiction',
+                                publication_year: 2024,
+                                price: 299.99,
+                                in_stock: true
+                            })
+                        };
+                        break;
+                    case 'reviews':
+                        url = '/lab8/api/reviews/';
+                        break;
+                    case 'create_review':
+                        url = '/lab8/api/reviews/';
+                        options = {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                book_id: 1,
+                                rating: 5,
+                                title: 'Тестовый отзыв',
+                                content: 'Это тестовый отзыв через API'
+                            })
+                        };
+                        break;
+                    case 'statistics':
+                        url = '/lab8/api/statistics/';
+                        break;
+                }
+                
+                const response = await fetch(url, options);
+                const data = await response.json();
+                
+                responseDiv.innerHTML = `
+                    <strong>Status: ${response.status}</strong><br>
+                    <strong>URL: ${url}</strong><br>
+                    <strong>Method: ${options.method}</strong>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+                
+            } catch (error) {
+                responseDiv.innerHTML = `❌ Ошибка: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

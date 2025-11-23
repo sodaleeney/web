@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №8 - Современный фронтенд с Django</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.8em;
+        }
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .feature-card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+        .book-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .book-author {
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        .tech-info {
+            background: #e8f4fd;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-links a {
+            padding: 12px 25px;
+            background: #34495e;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .nav-links a:hover {
+            background: #2c3e50;
+        }
+        .icon {
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Лабораторная работа №8</h1>
+            <p>Современный фронтенд с Django - REST API и интерактивные интерфейсы</p>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total_books }}</div>
+                <div>Книг в каталоге</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total_reviews }}</div>
+                <div>Отзывов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.active_readers }}</div>
+                <div>Активных читателей</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.average_rating|floatformat:1 }}</div>
+                <div>Средний рейтинг</div>
+            </div>
+        </div>
+
+        <!-- Навигация по функциям -->
+        <div class="features-grid">
+            <a href="{% url 'lab8:book_catalog' %}" class="feature-card">
+                <h3><span class="icon">📚</span> Каталог книг</h3>
+                <p>Современный интерфейс для просмотра и поиска книг с фильтрацией и пагинацией.</p>
+            </a>
+
+            <a href="{% url 'lab8:api_demo' %}" class="feature-card">
+                <h3><span class="icon">🔌</span> REST API</h3>
+                <p>Полнофункциональное API для работы с книгами, отзывами и статистикой.</p>
+            </a>
+
+            <a href="{% url 'lab8:modern_ui_demo' %}" class="feature-card">
+                <h3><span class="icon">🎨</span> Modern UI</h3>
+                <p>Демонстрация современных интерфейсов с анимациями и интерактивными элементами.</p>
+            </a>
+
+            <a href="{% url 'lab8:reader_dashboard' %}" class="feature-card">
+                <h3><span class="icon">📊</span> Дашборд читателя</h3>
+                <p>Персональная панель управления с прогрессом чтения и статистикой.</p>
+            </a>
+        </div>
+
+        <!-- Последние книги -->
+        <div style="background: white; padding: 25px; border-radius: 15px; margin-bottom: 20px;">
+            <h2>📖 Последние добавленные книги</h2>
+            <div class="books-grid">
+                {% for book in recent_books %}
+                <div class="book-card">
+                    <div class="book-title">{{ book.title }}</div>
+                    <div class="book-author">{{ book.author }}</div>
+                    <div style="color: #3498db; font-weight: bold;">{{ book.get_genre_display }}</div>
+                    <div style="margin-top: 10px;">
+                        <span style="color: #27ae60; font-weight: bold;">{{ book.price }} ₽</span>
+                        {% if book.in_stock %}
+                            <span style="color: #27ae60; margin-left: 10px;">✓ В наличии</span>
+                        {% else %}
+                            <span style="color: #e74c3c; margin-left: 10px;">✗ Нет в наличии</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Лучшие книги -->
+        <div style="background: white; padding: 25px; border-radius: 15px; margin-bottom: 20px;">
+            <h2>⭐ Лучшие книги по рейтингу</h2>
+            <div class="books-grid">
+                {% for book in top_books %}
+                <div class="book-card">
+                    <div class="book-title">{{ book.title }}</div>
+                    <div class="book-author">{{ book.author }}</div>
+                    <div style="color: #f39c12;">
+                        {% with rating=book.avg_rating %}
+                        ★ {{ rating|floatformat:1 }}/5.0
+                        {% endwith %}
+                    </div>
+                    <div style="color: #7f8c8d; font-size: 0.9em;">
+                        {{ book.review_count }} отзывов
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Техническая информация -->
+        <div class="tech-info">
+            <h3>🔧 Современные технологии в Web-разработке</h3>
+            <p>В этой лабораторной работе демонстрируются современные подходы к разработке Web-приложений:</p>
+            
+            <h4>🎯 REST API Architecture:</h4>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>RESTful endpoints</strong> - стандартизированные API endpoints</li>
+                <li><strong>JSON responses</strong> - универсальный формат данных</li>
+                <li><strong>CRUD operations</strong> - Create, Read, Update, Delete</li>
+                <li><strong>HTTP status codes</strong> - правильные коды ответов</li>
+                <li><strong>API documentation</strong> - самоописывающиеся endpoints</li>
+            </ul>
+            
+            <h4>⚡ Modern Frontend Features:</h4>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>Responsive design</strong> - адаптация под разные устройства</li>
+                <li><strong>Interactive UI</strong> - динамические интерфейсы</li>
+                <li><strong>Real-time updates</strong> - обновление без перезагрузки</li>
+                <li><strong>Modern CSS</strong> - Grid, Flexbox, анимации</li>
+                <li><strong>JavaScript integration</strong> - интерактивные элементы</li>
+            </ul>
+            
+            <h4>🎯 Аналоги с GWT/Java:</h4>
+            <ul style="margin-left: 20px;">
+                <li><strong>Django REST Framework</strong> ↔ <strong>JAX-RS / Spring REST</strong></li>
+                <li><strong>JSON responses</strong> ↔ <strong>JSON-B / Jackson</strong></li>
+                <li><strong>Modern JavaScript</strong> ↔ <strong>GWT Widgets</strong></li>
+                <li><strong>Responsive CSS</strong> ↔ <strong>GWT Layout Panels</strong></li>
+                <li><strong>API First</strong> ↔ <strong>Service Layer</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'lab8:book_catalog' %}">📚 Каталог книг</a>
+            <a href="{% url 'lab8:api_demo' %}">🔌 API Demo</a>
+            <a href="{% url 'lab8:modern_ui_demo' %}">🎨 Modern UI</a>
+            <a href="{% url 'lab7:lab7_home' %}">← К лабе 7</a>
+            <a href="{% url 'index' %}">🏠 На главную</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация о читателе</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+        }
+        .header {
+            background: #2d3436;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        .header p {
+            opacity: 0.8;
+        }
+        .form-container {
+            padding: 40px;
+        }
+        .form-group {
+            margin-bottom: 30px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2d3436;
+            font-size: 1.1em;
+        }
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        .form-control:focus {
+            border-color: #e84393;
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(232, 67, 147, 0.1);
+        }
+        .btn {
+            background: linear-gradient(135deg, #e84393, #fd79a8);
+            color: white;
+            padding: 18px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(232, 67, 147, 0.4);
+        }
+        .nav-links {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+        }
+        .nav-links a {
+            color: #e84393;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #fd79a8;
+            text-decoration: underline;
+        }
+        .form-info {
+            background: #ffeaf1;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 4px solid #e84393;
+        }
+        .form-info h4 {
+            color: #e84393;
+            margin-bottom: 10px;
+        }
+        .form-info p {
+            color: #666;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👤 Информация о читателе</h1>
+            <p>Заполните форму для регистрации в библиотеке</p>
+        </div>
+
+        <div class="form-container">
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="{{ form.name.id_for_label }}">📛 {{ form.name.label }}</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                    <div style="color: #e74c3c; font-size: 0.9em; margin-top: 8px;">
+                        {{ form.name.errors }}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}">📧 {{ form.email.label }}</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                    <div style="color: #e74c3c; font-size: 0.9em; margin-top: 8px;">
+                        {{ form.email.errors }}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <button type="submit" class="btn">🚀 Зарегистрироваться и перейти к книгам</button>
+            </form>
+
+            <div class="nav-links">
+                <a href="{% url 'lab3:book_list' %}">← Вернуться к списку книг без регистрации</a>
+            </div>
+
+            <!-- <div class="form-info">
+                <h4>ℹ️ О процессе:</h4>
+                <p>После отправки формы данные сохраняются в базе данных, и вы автоматически перенаправляетесь на страницу списка книг с вашим именем.</p>
+                <p><strong>Технология:</strong> Django Forms + Model + Redirect</p>
+            </div> -->
+        </div>
+    </div>
+</body>
+</html>

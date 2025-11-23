@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Lab4 Internationalization\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 12:00+0300\n"
+"PO-Revision-Date: 2024-01-01 12:00+0300\n"
+"Last-Translator: Your Name <your@email.com>\n"
+"Language-Team: English <your@email.com>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Book title"
+msgstr "Book title"
+
+msgid "Author"
+msgstr "Author"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Have read"
+msgstr "Have read"
+
+msgid "Book"
+msgstr "Book"
+
+msgid "Books"
+msgstr "Books"
+
+msgid "Reader name"
+msgstr "Reader name"
+
+msgid "Country"
+msgstr "Country"
+
+msgid "Preferred language"
+msgstr "Preferred language"
+
+msgid "Reader"
+msgstr "Reader"
+
+msgid "Readers"
+msgstr "Readers"
+
+msgid "Enter book title"
+msgstr "Enter book title"
+
+msgid "Enter author"
+msgstr "Enter author"
+
+msgid "Enter book description"
+msgstr "Enter book description"
+
+msgid "Enter your name"
+msgstr "Enter your name"
+
+msgid "Enter your country"
+msgstr "Enter your country"
+
+msgid "Select language"
+msgstr "Select language"
+
+msgid "Welcome to our international library!"
+msgstr "Welcome to our international library!"
+
+msgid "Total books in library: {}"
+msgstr "Total books in library: {}"
+
+msgid "Book successfully added!"
+msgstr "Book successfully added!"
+
+msgid "Reader profile created! Language set: {}"
+msgstr "Reader profile created! Language set: {}"
+
+msgid "Language changed to {}"
+msgstr "Language changed to {}"
+
+msgid "Russian"
+msgstr "Russian"
+
+msgid "English"
+msgstr "English"
+
+msgid "Welcome"
+msgstr "Welcome"
+
+msgid "Add book"
+msgstr "Add book"
+
+msgid "Profile"
+msgstr "Profile"
+
+msgid "International Library"
+msgstr "International Library"
+
+msgid "Laboratory work №4 - Internationalization"
+msgstr "Laboratory work №4 - Internationalization"
+
+msgid "Study of methods for displaying data in different languages"
+msgstr "Study of methods for displaying data in different languages"
+
+msgid "Book list"
+msgstr "Book list"
+
+msgid "Reader profile"
+msgstr "Reader profile"
+
+msgid "Internationalization demo"
+msgstr "Internationalization demo"
+
+msgid "Current language"
+msgstr "Current language"
+
+msgid "Change language"
+msgstr "Change language"
+
+msgid "Date and time formatting"
+msgstr "Date and time formatting"
+
+msgid "Number formatting"
+msgstr "Number formatting"
+
+msgid "Translated strings"
+msgstr "Translated strings"
+
+msgid "Example number"
+msgstr "Example number"
+
+msgid "Current date"
+msgstr "Current date"
+
+msgid "Main page"
+msgstr "Main page"
+
+msgid "Back to Lab 3"
+msgstr "Back to Lab 3"
+
+msgid "Main site"
+msgstr "Main site"
+
+msgid "About laboratory work"
+msgstr "About laboratory work"
+
+msgid "String translation"
+msgstr "String translation"
+
+msgid "Form internationalization"
+msgstr "Form internationalization"
+
+msgid "Date and number formatting"
+msgstr "Date and number formatting"
+
+msgid "Language switching"
+msgstr "Language switching"
+
+msgid "Session-based preferences"
+msgstr "Session-based preferences"
+
+msgid "Analog in Java"
+msgstr "Analog in Java"
+
+msgid "using gettext and translation files"
+msgstr "using gettext and translation files"
+
+msgid "labels, placeholders, error messages"
+msgstr "labels, placeholders, error messages"
+
+msgid "localized display based on language"
+msgstr "localized display based on language"
+
+msgid "dynamic language change without page reload"
+msgstr "dynamic language change without page reload"
+
+msgid "remembering user language choice"
+msgstr "remembering user language choice"

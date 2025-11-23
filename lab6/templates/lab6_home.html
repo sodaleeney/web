@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №6 - Аутентификация и авторизация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.8em;
+        }
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+        .auth-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.2);
+        }
+        .btn-login {
+            background: #27ae60;
+        }
+        .btn-register {
+            background: #e74c3c;
+        }
+        .btn-dashboard {
+            background: #9b59b6;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        .feature-card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        .user-info {
+            background: #2d3436;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .tech-info {
+            background: #e8f4fd;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        .nav-links {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .nav-links a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 12px 25px;
+            background: #34495e;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .nav-links a:hover {
+            background: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Лабораторная работа №6</h1>
+            <p>Аутентификация и авторизация пользователей Web-приложения</p>
+            
+            {% if user.is_authenticated %}
+            <div class="user-info">
+                <h2>👋 Добро пожаловать, {{ user.username }}!</h2>
+                <p>Вы вошли в систему как 
+                    {% if user.is_superuser %}
+                        <strong>Суперпользователь</strong>
+                    {% elif user.groups.all %}
+                        {% for group in user.groups.all %}
+                            <strong>{{ group.name }}</strong>{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <strong>Пользователь</strong>
+                    {% endif %}
+                </p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Блок аутентификации -->
+        <div class="auth-section">
+            {% if not user.is_authenticated %}
+            <h2>🚪 Вход в систему</h2>
+            <p>Для доступа к защищенным ресурсам необходимо авторизоваться</p>
+            <a href="{% url 'lab6:login' %}" class="btn btn-login">🔑 Войти в систему</a>
+            <a href="{% url 'lab6:register' %}" class="btn btn-register">📝 Зарегистрироваться</a>
+            {% else %}
+            <h2>🎉 Вы успешно авторизованы!</h2>
+            <p>Теперь вам доступны защищенные ресурсы системы</p>
+            <a href="{% url 'lab6:dashboard' %}" class="btn btn-dashboard">📊 Перейти в панель управления</a>
+            <a href="{% url 'lab6:logout' %}" class="btn">🚪 Выйти</a>
+            {% endif %}
+        </div>
+
+        <!-- Возможности системы -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon">🔐</div>
+                <h3>Аутентификация</h3>
+                <p>Безопасный вход в систему с проверкой учетных данных. Поддержка сессий и cookies.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="icon">👥</div>
+                <h3>Ролевая модель</h3>
+                <p>Разграничение прав доступа: Администраторы, Преподаватели, Студенты имеют разные права.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <h3>Мониторинг доступа</h3>
+                <p>Детальное логирование всех попыток доступа к защищенным ресурсам системы.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="icon">🛡️</div>
+                <h3>Защита ресурсов</h3>
+                <p>Декораторы для контроля доступа к представлениям и защита от несанкционированного доступа.</p>
+            </div>
+        </div>
+
+        <!-- Техническая информация -->
+        <div class="tech-info">
+            <h3>🔧 Технологии аутентификации в Django</h3>
+            <p>В этой лабораторной работе демонстрируются:</p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>Django Authentication System</strong> - встроенная система аутентификации</li>
+                <li><strong>@login_required</strong> - декоратор для требований авторизации</li>
+                <li><strong>@user_passes_test</strong> - декоратор для проверки прав</li>
+                <li><strong>Группы и разрешения</strong> - ролевая модель доступа</li>
+                <li><strong>Сессии и cookies</strong> - управление состоянием пользователя</li>
+                <li><strong>Кастомные формы</strong> - формы входа и регистрации</li>
+            </ul>
+            
+            <h4 style="margin-top: 20px;">🎯 Аналоги с Java/JSP:</h4>
+            <ul style="margin-left: 20px;">
+                <li><strong>Django Auth</strong> ↔ <strong>Java Security / Spring Security</strong></li>
+                <li><strong>@login_required</strong> ↔ <strong>@Secured / @PreAuthorize</strong></li>
+                <li><strong>Группы</strong> ↔ <strong>Roles в Java EE</strong></li>
+                <li><strong>Сессии Django</strong> ↔ <strong>HttpSession в Servlet API</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+            <a href="{% url 'lab6:dashboard' %}">📊 Панель управления</a>
+            <a href="{% url 'lab6:profile' %}">👤 Профиль</a>
+            {% endif %}
+            <a href="{% url 'lab6:student_dashboard' %}">🎓 Студент</a>
+            <a href="{% url 'lab6:teacher_dashboard' %}">📚 Преподаватель</a>
+            <a href="{% url 'lab6:admin_dashboard' %}">⚙️ Администратор</a>
+            <a href="{% url 'lab5:lab5_home' %}">← К лабе 5</a>
+            <a href="{% url 'index' %}">🏠 На главную</a>
+        </div>
+    </div>
+</body>
+</html>

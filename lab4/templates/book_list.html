@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     {% load i18n %}
+    <title>{% trans "Book list" %} - {% trans "International Library" %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: #2d3436;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+        .language-switcher {
+            background: #34495e;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        .language-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .language-form select {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: none;
+        }
+        .welcome-message {
+            background: #ffeaa7;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #fdcb6e;
+        }
+        .welcome-message h2 {
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+        .nav-links {
+            background: #dfe6e9;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            padding: 12px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .nav-links a:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        .content {
+            padding: 30px;
+        }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            border-left: 5px solid #3498db;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: #3498db;
+        }
+        .book-card.read {
+            border-left-color: #27ae60;
+            background: linear-gradient(135deg, #f8fff9, #e8f5e8);
+        }
+        .book-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+        .book-author {
+            color: #636e72;
+            margin-bottom: 15px;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+        .book-description {
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            border-left: 3px solid #b2bec3;
+            padding-left: 15px;
+        }
+        .book-status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .status-read {
+            background: #27ae60;
+            color: white;
+        }
+        .status-unread {
+            background: #e74c3c;
+            color: white;
+        }
+        .book-meta {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #636e72;
+        }
+        .empty-state h3 {
+            margin-bottom: 15px;
+            color: #2d3436;
+            font-size: 1.5em;
+        }
+        .stats {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            border-left: 5px solid #3498db;
+        }
+        .messages {
+            margin-bottom: 20px;
+        }
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 {% trans "International Library" %}</h1>
+            <p>{% trans "Books in your preferred language" %}</p>
+        </div>
+
+        <div class="language-switcher">
+            <div>
+                <strong>{% trans "Current language" %}:</strong> 
+                {% if current_language == 'ru' %}🇷🇺 Русский{% else %}🇺🇸 English{% endif %}
+            </div>
+            <form method="post" action="{% url 'lab4:set_language' %}" class="language-form">
+                {% csrf_token %}
+                {{ language_form.language }}
+                <button type="submit" style="padding: 8px 15px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    {% trans "Change language" %}
+                </button>
+            </form>
+        </div>
+
+        <div class="welcome-message">
+            <h2>{{ welcome_message }}</h2>
+            <p class="stats">{{ books_count }}</p>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'lab4:lab4_home' %}">🏠 {% trans "Main page" %}</a>
+            <a href="{% url 'lab4:add_book' %}">➕ {% trans "Add book" %}</a>
+            <a href="{% url 'lab4:reader_profile' %}">👤 {% trans "Reader profile" %}</a>
+            <a href="{% url 'lab4:international_demo' %}">🔧 {% trans "Internationalization demo" %}</a>
+            <a href="{% url 'lab3:lab3_home' %}">← {% trans "Back to Lab 3" %}</a>
+        </div>
+
+        <div class="content">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if books %}
+            <div class="books-grid">
+                {% for book in books %}
+                <div class="book-card {% if book.is_read %}read{% endif %}">
+                    <div class="book-title">{{ book.title }}</div>
+                    <div class="book-author">✍️ {{ book.author }}</div>
+                    
+                    {% if book.description %}
+                    <div class="book-description">
+                        {{ book.description }}
+                    </div>
+                    {% endif %}
+                    
+                    <div>
+                        {% if book.is_read %}
+                            <span class="book-status status-read">✅ {% trans "Have read" %}</span>
+                        {% else %}
+                            <span class="book-status status-unread">❌ {% trans "Have read" %}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="book-meta">
+                        📅 {% trans "Added" %}: {{ book.created_at|date:"DATETIME_FORMAT" }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h3>{% trans "No books in the library yet" %}</h3>
+                <p>{% trans "Be the first to add a book to our international collection!" %}</p>
+                <a href="{% url 'lab4:add_book' %}" style="display: inline-block; margin-top: 20px; padding: 12px 25px; background: #3498db; color: white; text-decoration: none; border-radius: 25px;">
+                    ➕ {% trans "Add first book" %}
+                </a>
+            </div>
+            {% endif %}
+
+            <div class="stats">
+                <h3>🌐 {% trans "Internationalization Features" %}</h3>
+                <p>{% trans "This page demonstrates:" %}</p>
+                <ul style="margin: 15px 0; text-align: left; display: inline-block;">
+                    <li>{% trans "Translated interface elements" %}</li>
+                    <li>{% trans "Localized date formatting" %}</li>
+                    <li>{% trans "Dynamic language switching" %}</li>
+                    <li>{% trans "Model field translations" %}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Автоматическая отправка формы при изменении языка
+        document.addEventListener('DOMContentLoaded', function() {
+            const languageSelect = document.querySelector('select[name="language"]');
+            if (languageSelect) {
+                languageSelect.addEventListener('change', function() {
+                    this.form.submit();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

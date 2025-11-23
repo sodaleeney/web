@@ -1,0 +1,5 @@
+/* Дополнительные стили если нужно */
+.success-message {
+    color: green;
+    font-weight: bold;
+}

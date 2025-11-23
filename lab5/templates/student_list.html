@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список студентов - Лабораторная работа №5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: #2d3436;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+        .actions {
+            background: #34495e;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+        .search-form input {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            min-width: 300px;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+        .btn-success {
+            background: #27ae60;
+        }
+        .btn-success:hover {
+            background: #219653;
+        }
+        .content {
+            padding: 30px;
+        }
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .student-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            border-left: 5px solid #3498db;
+        }
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: #3498db;
+        }
+        .student-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .student-group {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .student-email {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+        .student-meta {
+            font-size: 0.9em;
+            color: #636e72;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #636e72;
+        }
+        .empty-state h3 {
+            margin-bottom: 15px;
+            color: #2d3436;
+            font-size: 1.5em;
+        }
+        .messages {
+            margin-bottom: 20px;
+        }
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            padding: 10px 20px;
+            background: #636e72;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .nav-links a:hover {
+            background: #2d3436;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👥 Список студентов</h1>
+            <p>Управление студентами системы</p>
+        </div>
+
+        <div class="actions">
+            <!-- Поиск -->
+            <form method="get" class="search-form">
+                {{ search_form.query }}
+                <button type="submit" class="btn">🔍 Поиск</button>
+            </form>
+
+            <!-- Кнопка добавления -->
+            <a href="{% url 'lab5:add_student' %}" class="btn btn-success">➕ Добавить студента</a>
+        </div>
+
+        <div class="content">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if students %}
+            <div class="students-grid">
+                {% for student in students %}
+                <div class="student-card">
+                    <div class="student-name">{{ student.name }}</div>
+                    <div class="student-group">🎓 Группа: {{ student.group }}</div>
+                    <div class="student-email">📧 {{ student.email }}</div>
+                    
+                    <div class="student-meta">
+                        📅 Зарегистрирован: {{ student.registration_date|date:"d.m.Y" }}
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <a href="{% url 'lab5:student_detail' student.id %}" class="btn" style="display: inline-block; text-decoration: none;">
+                            👀 Подробнее
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Результаты поиска -->
+            {% if search_query %}
+            <div style="text-align: center; margin: 20px 0; padding: 15px; background: #e8f4fd; border-radius: 8px;">
+                <strong>Результаты поиска:</strong> "{{ search_query }}" 
+                <br><span style="color: #7f8c8d;">Найдено студентов: {{ students|length }}</span>
+                <a href="{% url 'lab5:student_list' %}" style="margin-left: 15px; color: #3498db; text-decoration: none;">❌ Очистить поиск</a>
+            </div>
+            {% endif %}
+
+            {% else %}
+            <div class="empty-state">
+                {% if search_query %}
+                <h3>😔 Студенты не найдены</h3>
+                <p>По запросу "{{ search_query }}" ничего не найдено.</p>
+                <a href="{% url 'lab5:student_list' %}" class="btn" style="display: inline-block; margin-top: 15px; text-decoration: none;">
+                    🔄 Показать всех студентов
+                </a>
+                {% else %}
+                <h3>📝 Студентов пока нет</h3>
+                <p>Добавьте первого студента в систему!</p>
+                <a href="{% url 'lab5:add_student' %}" class="btn btn-success" style="display: inline-block; margin-top: 15px; text-decoration: none;">
+                    ➕ Добавить первого студента
+                </a>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div class="nav-links">
+                <a href="{% url 'lab5:lab5_home' %}">🏠 Главная лабы</a>
+                <a href="{% url 'lab5:course_list' %}">📚 Курсы</a>
+                <a href="{% url 'lab5:enrollment_list' %}">🎯 Записи</a>
+                <a href="{% url 'lab5:jsp_demo' %}">🔧 JSP Демо</a>
+                <a href="{% url 'lab4:lab4_home' %}">← К лабе 4</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ student.name }} - Лабораторная работа №5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: #2d3436;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+        .content {
+            padding: 30px;
+        }
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .info-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+        .info-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+        .info-item {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .info-value {
+            color: #7f8c8d;
+        }
+        .courses-section {
+            margin-top: 30px;
+        }
+        .courses-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 8px;
+        }
+        .courses-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .courses-table th, .courses-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+            text-align: left;
+        }
+        .courses-table th {
+            background: #e74c3c;
+            color: white;
+            font-weight: 600;
+        }
+        .courses-table tr:hover {
+            background: #f8f9fa;
+        }
+        .grade-excellent { color: #27ae60; font-weight: bold; }
+        .grade-good { color: #f39c12; font-weight: bold; }
+        .grade-average { color: #e67e22; font-weight: bold; }
+        .grade-poor { color: #e74c3c; font-weight: bold; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid #3498db;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            padding: 10px 20px;
+            background: #636e72;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .nav-links a:hover {
+            background: #2d3436;
+        }
+        .btn-primary {
+            background: #3498db;
+        }
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👤 {{ student.name }}</h1>
+            <p>Детальная информация о студенте</p>
+        </div>
+
+        <div class="content">
+            <!-- Статистика студента -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">{{ total_courses }}</div>
+                    <div class="stat-label">Курсов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">
+                        {% if average_grade %}
+                            {{ average_grade|floatformat:1 }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </div>
+                    <div class="stat-label">Средний балл</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">
+                        {% with completed=enrollments|length %}
+                            {{ completed }}
+                        {% endwith %}
+                    </div>
+                    <div class="stat-label">Записей</div>
+                </div>
+            </div>
+
+            <!-- Основная информация -->
+            <div class="student-info">
+                <div class="info-card">
+                    <h3>📋 Основная информация</h3>
+                    <div class="info-item">
+                        <span class="info-label">ФИО:</span>
+                        <span class="info-value">{{ student.name }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Группа:</span>
+                        <span class="info-value">{{ student.group }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email:</span>
+                        <span class="info-value">{{ student.email }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Дата регистрации:</span>
+                        <span class="info-value">{{ student.registration_date|date:"d.m.Y H:i" }}</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>📊 Успеваемость</h3>
+                    <div class="info-item">
+                        <span class="info-label">Всего курсов:</span>
+                        <span class="info-value">{{ total_courses }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Средний балл:</span>
+                        <span class="info-value">
+                            {% if average_grade %}
+                                <strong>{{ average_grade|floatformat:1 }}</strong>
+                            {% else %}
+                                <span style="color: #7f8c8d;">—</span>
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Статус:</span>
+                        <span class="info-value">
+                            {% if total_courses > 0 %}
+                                <span style="color: #27ae60;">Активный</span>
+                            {% else %}
+                                <span style="color: #e74c3c;">Не записан на курсы</span>
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Курсы студента -->
+            {% if enrollments %}
+            <div class="courses-section">
+                <h2>📚 Курсы студента</h2>
+                <table class="courses-table">
+                    <thead>
+                        <tr>
+                            <th>Название курса</th>
+                            <th>Описание</th>
+                            <th>Кредиты</th>
+                            <th>Оценка</th>
+                            <th>Дата записи</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for enrollment in enrollments %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'lab5:course_detail' enrollment.course.id %}" 
+                                   style="color: #3498db; text-decoration: none;">
+                                    {{ enrollment.course.title }}
+                                </a>
+                            </td>
+                            <td>{{ enrollment.course.description|truncatewords:10 }}</td>
+                            <td>{{ enrollment.course.credits }}</td>
+                            <td>
+                                {% if enrollment.grade %}
+                                    {% if enrollment.grade >= 8.5 %}
+                                        <span class="grade-excellent">{{ enrollment.grade }}</span>
+                                    {% elif enrollment.grade >= 7 %}
+                                        <span class="grade-good">{{ enrollment.grade }}</span>
+                                    {% elif enrollment.grade >= 5.5 %}
+                                        <span class="grade-average">{{ enrollment.grade }}</span>
+                                    {% else %}
+                                        <span class="grade-poor">{{ enrollment.grade }}</span>
+                                    {% endif %}
+                                {% else %}
+                                    <span style="color: #7f8c8d;">—</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ enrollment.enrollment_date|date:"d.m.Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 40px; background: #f8f9fa; border-radius: 10px;">
+                <h3 style="color: #7f8c8d; margin-bottom: 15px;">📝 Нет записей на курсы</h3>
+                <p style="color: #636e72; margin-bottom: 20px;">Студент еще не записан ни на один курс</p>
+                <a href="{% url 'lab5:add_enrollment' %}" class="btn-primary" style="display: inline-block; padding: 10px 20px; background: #3498db; color: white; text-decoration: none; border-radius: 8px;">
+                    ➕ Записать на курс
+                </a>
+            </div>
+            {% endif %}
+
+            <div class="nav-links">
+                <a href="{% url 'lab5:student_list' %}">← К списку студентов</a>
+                <a href="{% url 'lab5:add_enrollment' %}">🎯 Записать на курс</a>
+                <a href="{% url 'lab5:lab5_home' %}">🏠 Главная лабы</a>
+                <a href="{% url 'lab5:course_list' %}">📚 Все курсы</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

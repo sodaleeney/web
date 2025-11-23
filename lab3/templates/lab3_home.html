@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        .icon {
+            font-size: 1.5em;
+        }
+        .nav-links {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .nav-links a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .nav-links a:hover {
+            background: #2980b9;
+        }
+        .info-box {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Лабораторная работа №3</h1>
+            <!-- <p>Построение Web-приложений с использованием Django Views и Forms</p> -->
+        </div>
+
+        <div class="grid">
+            <a href="{% url 'lab3:book_list' %}" class="card">
+                <h3><span class="icon">📚</span> Список книг</h3>
+                <!-- <p>Просмотр списка всех книг. Аналог сервлета с GET параметрами.</p> -->
+            </a>
+
+            <a href="{% url 'lab3:book_list' %}?name=лёна" class="card">
+                <h3><span class="icon">👤</span> Книги читателя</h3>
+                <!-- <p>Список книг с параметром имени читателя в URL.</p> -->
+            </a>
+
+            <a href="{% url 'lab3:reader_info' %}" class="card">
+                <h3><span class="icon">✏️</span> Форма читателя</h3>
+                <!-- <p>Форма для ввода информации о читателе с валидацией.</p> -->
+            </a>
+
+            <a href="{% url 'lab3:add_book' %}" class="card">
+                <h3><span class="icon">➕</span> Добавить книгу</h3>
+                <!-- <p>Форма для добавления новой книги в базу данных.</p> -->
+            </a>
+
+            <a href="{% url 'lab3:process_reader' %}" class="card">
+                <h3><span class="icon">🔄</span> Работа с сессией</h3>
+                <!-- <p>Обработка данных с использованием Django сессий.</p> -->
+            </a>
+
+            <a href="{% url 'lab3:book_list_session' %}" class="card">
+                <h3><span class="icon">💾</span> Сессионные данные</h3>
+                <!-- <p>Просмотр данных, сохраненных в сессии пользователя.</p> -->
+            </a>
+        </div>
+
+        <!-- <div class="info-box">
+            <h3>📋 Описание лабораторной работы</h3>
+            <p>В данной работе реализованы аналоги функциональности Java Servlet в Django:</p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>GET параметры</strong> - аналог request.getParameter()</li>
+                <li><strong>Django Forms</strong> - аналог обработки форм в сервлетах</li>
+                <li><strong>Django Sessions</strong> - аналог HttpSession</li>
+                <li><strong>Views</strong> - аналог doGet/doPost методов</li>
+                <li><strong>URL маршрутизация</strong> - аналог web.xml</li>
+            </ul>
+        </div> -->
+
+        <div class="nav-links">
+            <a href="{% url 'index' %}">🏠 На главную сайта</a>
+            <a href="/admin/">⚙️ Админ-панель</a>
+        </div>
+    </div>
+</body>
+</html>

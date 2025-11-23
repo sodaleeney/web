@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSP Demo - Лабораторная работа №5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #00cec9 0%, #0984e3 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: #2d3436;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .content {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .demo-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .code-block {
+            background: #2d3436;
+            color: #dfe6e9;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .variable {
+            color: #74b9ff;
+        }
+        .tag {
+            color: #e17055;
+        }
+        .comment {
+            color: #636e72;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .comparison-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #3498db;
+            color: white;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            padding: 10px 20px;
+            background: #636e72;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .nav-links a:hover {
+            background: #2d3436;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 Демонстрация JSP-подобных возможностей</h1>
+            <p>Сравнение Django Templates и JSP технологий</p>
+        </div>
+
+        <div class="content">
+            <!-- Переменные и выражения -->
+            <div class="section">
+                <h2>📊 Переменные и выражения</h2>
+                <div class="comparison">
+                    <div class="comparison-item">
+                        <h3>Django Templates</h3>
+                        <div class="code-block">
+                            &lt;p&gt;Пользователь: <span class="variable">{{ demo_variables.current_user }}</span>&lt;/p&gt;<br>
+                            &lt;p&gt;Просмотры: <span class="variable">{{ demo_variables.page_views }}</span>&lt;/p&gt;<br>
+                            &lt;p&gt;Время: <span class="variable">{{ demo_variables.server_time }}</span>&lt;/p&gt;
+                        </div>
+                        <div style="background: white; padding: 15px; border-radius: 5px; margin-top: 10px;">
+                            <p>Пользователь: {{ demo_variables.current_user }}</p>
+                            <p>Просмотры: {{ demo_variables.page_views }}</p>
+                            <p>Время: {{ demo_variables.server_time }}</p>
+                        </div>
+                    </div>
+                    <div class="comparison-item">
+                        <h3>JSP (аналог)</h3>
+                        <div class="code-block">
+                            &lt;p&gt;Пользователь: <span class="tag">&lt;%=</span> currentUser <span class="tag">%&gt;</span>&lt;/p&gt;<br>
+                            &lt;p&gt;Просмотры: <span class="tag">&lt;%=</span> pageViews <span class="tag">%&gt;</span>&lt;/p&gt;<br>
+                            &lt;p&gt;Время: <span class="tag">&lt;%=</span> serverTime <span class="tag">%&gt;</span>&lt;/p&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Условные операторы -->
+            <div class="section">
+                <h2>🎯 Условные операторы</h2>
+                <div class="comparison">
+                    <div class="comparison-item">
+                        <h3>Django Templates</h3>
+                        <div class="code-block">
+                            {% verbatim %}
+                            {% if is_logged_in %}
+                                {% if user_role == 'admin' %}
+                                    &lt;p class="highlight"&gt;👑 Администратор системы&lt;/p&gt;
+                                {% else %}
+                                    &lt;p&gt;👤 Обычный пользователь&lt;/p&gt;
+                                {% endif %}
+                            {% else %}
+                                &lt;p style="color: red;"&gt;🔒 Не авторизован&lt;/p&gt;
+                            {% endif %}
+                            {% endverbatim %}
+                        </div>
+                        <div style="background: white; padding: 15px; border-radius: 5px; margin-top: 10px;">
+                            {% if is_logged_in %}
+                                {% if user_role == 'admin' %}
+                                    <p class="highlight">👑 Администратор системы</p>
+                                {% else %}
+                                    <p>👤 Обычный пользователь</p>
+                                {% endif %}
+                            {% else %}
+                                <p style="color: red;">🔒 Не авторизован</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="comparison-item">
+                        <h3>JSP (аналог)</h3>
+                        <div class="code-block">
+                            &lt;c:if test="<span class="variable">${isLoggedIn}</span>"&gt;<br>
+                            &nbsp;&nbsp;&lt;c:choose&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;c:when test="<span class="variable">${userRole == 'admin'}</span>"&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;👑 Администратор системы&lt;/p&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;/c:when&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;c:otherwise&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;👤 Обычный пользователь&lt;/p&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;/c:otherwise&gt;<br>
+                            &nbsp;&nbsp;&lt;/c:choose&gt;<br>
+                            &lt;/c:if&gt;<br>
+                            &lt;c:if test="<span class="variable">${not isLoggedIn}</span>"&gt;<br>
+                            &nbsp;&nbsp;&lt;p&gt;🔒 Не авторизован&lt;/p&gt;<br>
+                            &lt;/c:if&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Циклы -->
+            <div class="section">
+                <h2>🔄 Циклы и итерации</h2>
+                
+                <h3>Список языков программирования:</h3>
+                <div class="demo-grid">
+                    <div class="demo-card">
+                        <h4>Django Templates</h4>
+                        <div class="code-block">
+                            {% verbatim %}
+                            &lt;ul&gt;
+                            {% for language in programming_languages %}
+                                &lt;li&gt;{{ forloop.counter }}. {{ language }}&lt;/li&gt;
+                            {% endfor %}
+                            &lt;/ul&gt;
+                            {% endverbatim %}
+                        </div>
+                    </div>
+                    <div class="demo-card">
+                        <h4>JSP (аналог)</h4>
+                        <div class="code-block">
+                            &lt;ul&gt;<br>
+                            &lt;c:forEach var="language" items="<span class="variable">${programmingLanguages}</span>" varStatus="loop"&gt;<br>
+                            &nbsp;&nbsp;&lt;li&gt;<span class="tag">&lt;c:out</span> value="<span class="variable">${loop.index + 1}</span>" /&gt;. <span class="tag">&lt;c:out</span> value="<span class="variable">${language}</span>" /&gt;&lt;/li&gt;<br>
+                            &lt;/c:forEach&gt;<br>
+                            &lt;/ul&gt;
+                        </div>
+                    </div>
+                    <div class="demo-card">
+                        <h4>Результат:</h4>
+                        <ul>
+                            {% for language in programming_languages %}
+                                <li>{{ forloop.counter }}. {{ language }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px;">Таблица студентов:</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Имя</th>
+                            <th>Группа</th>
+                            <th>Email</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.group }}</td>
+                            <td>{{ student.email }}</td>
+                            <td>
+                                {% if forloop.first %}
+                                    <span style="color: green;">⭐ Первый</span>
+                                {% elif forloop.last %}
+                                    <span style="color: blue;">⏹️ Последний</span>
+                                {% else %}
+                                    <span style="color: gray;">📝 Обычный</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #7f8c8d;">Нет данных</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="section">
+                <h2>🎛️ Фильтры и преобразования</h2>
+                <div class="demo-grid">
+                    <div class="demo-card">
+                        <h4>Django Filters</h4>
+                        <div class="code-block">
+                            {{ "ПРИВЕТ МИР"|lower }}<br>
+                            {{ "hello world"|title }}<br>
+                            {{ "Это длинный текст который нужно обрезать"|truncatewords:5 }}<br>
+                            {{ demo_variables.server_time|date:"d F Y H:i" }}<br>
+                            {{ students|length }} студентов
+                        </div>
+                    </div>
+                    <div class="demo-card">
+                        <h4>Результат:</h4>
+                        <div style="background: white; padding: 15px; border-radius: 5px;">
+                            <p><strong>lower:</strong> {{ "ПРИВЕТ МИР"|lower }}</p>
+                            <p><strong>title:</strong> {{ "hello world"|title }}</p>
+                            <p><strong>truncatewords:</strong> {{ "Это длинный текст который нужно обрезать"|truncatewords:5 }}</p>
+                            <p><strong>date:</strong> {{ demo_variables.server_time|date:"d F Y H:i" }}</p>
+                            <p><strong>length:</strong> {{ students|length }} студентов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <a href="{% url 'lab5:lab5_home' %}">🏠 Главная лабы</a>
+                <a href="{% url 'lab5:student_list' %}">👥 Студенты</a>
+                <a href="{% url 'lab5:course_list' %}">📚 Курсы</a>
+                <a href="{% url 'lab4:lab4_home' %}">← К лабе 4</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

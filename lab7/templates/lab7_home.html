@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №7 - Передача данных между запросами</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.8em;
+        }
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .feature-card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        .session-info {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .tech-info {
+            background: #e8f4fd;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-links a {
+            padding: 12px 25px;
+            background: #34495e;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .nav-links a:hover {
+            background: #2c3e50;
+        }
+        .icon {
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔄 Лабораторная работа №7</h1>
+            <p>Организация передачи данных между запросами пользователей</p>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.session_visits }}</div>
+                <div>Посещений в этой сессии</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total_visits }}</div>
+                <div>Всего посещений</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.active_carts }}</div>
+                <div>Активных корзин</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.unread_messages }}</div>
+                <div>Новых сообщений</div>
+            </div>
+        </div>
+
+        <!-- Навигация по функциям -->
+        <div class="features-grid">
+            <a href="{% url 'lab7:demo_cookies' %}" class="feature-card">
+                <h3><span class="icon">🍪</span> Cookies</h3>
+                <p>Работа с файлами cookies - хранение данных на стороне клиента. Настройки темы, языка и другие пользовательские предпочтения.</p>
+            </a>
+
+            <a href="{% url 'lab7:demo_sessions' %}" class="feature-card">
+                <h3><span class="icon">💾</span> Сессии</h3>
+                <p>Работа с сессиями Django - хранение данных на стороне сервера. Корзины покупок, временные данные, состояние приложения.</p>
+            </a>
+
+            <a href="{% url 'lab7:shopping_cart' %}" class="feature-card">
+                <h3><span class="icon">🛒</span> Корзина покупок</h3>
+                <p>Практический пример работы с сессиями - корзина интернет-магазина. Сохранение состояния между запросами.</p>
+            </a>
+
+            <a href="{% url 'lab7:message_board' %}" class="feature-card">
+                <h3><span class="icon">💬</span> Доска сообщений</h3>
+                <p>Обмен сообщениями между сессиями. Демонстрация хранения данных, доступных разным сессиям.</p>
+            </a>
+
+            <a href="{% url 'lab7:user_preferences' %}" class="feature-card">
+                <h3><span class="icon">⚙️</span> Настройки пользователя</h3>
+                <p>Управление пользовательскими настройками с сохранением в БД, сессиях и cookies.</p>
+            </a>
+
+            <a href="{% url 'lab7:user_statistics' %}" class="feature-card">
+                <h3><span class="icon">📊</span> Статистика</h3>
+                <p>Мониторинг активности пользователя, отслеживание посещений и поведения.</p>
+            </a>
+        </div>
+
+        <!-- Информация о текущей сессии -->
+        <div class="session-info">
+            <h3>🔍 Информация о текущей сессии</h3>
+            <p><strong>ID сессии:</strong> {{ session_id }}</p>
+            <p><strong>Данные сессии:</strong></p>
+            <pre style="background: #f8f9fa; padding: 15px; border-radius: 8px; overflow-x: auto;">{{ session_data }}</pre>
+        </div>
+
+        <!-- Техническая информация -->
+        <div class="tech-info">
+            <h3>🔧 Технологии передачи данных в Web-приложениях</h3>
+            <p>В этой лабораторной работе демонстрируются:</p>
+            
+            <h4>🍪 Cookies (куки-файлы):</h4>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>Хранение на клиенте</strong> - данные сохраняются в браузере пользователя</li>
+                <li><strong>Автоматическая отправка</strong> - браузер отправляет cookies с каждым запросом</li>
+                <li><strong>Ограничения</strong> - размер до 4KB, ограниченное количество на домен</li>
+                <li><strong>Время жизни</strong> - сессионные или постоянные с установкой срока</li>
+                <li><strong>Использование</strong> - настройки пользователя, идентификация, трекинг</li>
+            </ul>
+            
+            <h4>💾 Сессии (Sessions):</h4>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>Хранение на сервере</strong> - данные хранятся на стороне сервера</li>
+                <li><strong>Идентификация по ID</strong> - браузер получает только идентификатор сессии</li>
+                <li><strong>Безопасность</strong> - конфиденциальные данные защищены</li>
+                <li><strong>Гибкость</strong> - можно хранить любые данные (объекты, списки, etc.)</li>
+                <li><strong>Использование</strong> - корзины покупок, данные форм, состояние приложения</li>
+            </ul>
+            
+            <h4>🎯 Аналоги с Java/JSP:</h4>
+            <ul style="margin-left: 20px;">
+                <li><strong>Django Sessions</strong> ↔ <strong>HttpSession в Servlet API</strong></li>
+                <li><strong>Django Cookies</strong> ↔ <strong>Cookie класс в javax.servlet.http</strong></li>
+                <li><strong>request.session</strong> ↔ <strong>request.getSession()</strong></li>
+                <li><strong>response.set_cookie()</strong> ↔ <strong>response.addCookie()</strong></li>
+            </ul>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'lab7:demo_cookies' %}">🍪 Cookies Demo</a>
+            <a href="{% url 'lab7:demo_sessions' %}">💾 Sessions Demo</a>
+            <a href="{% url 'lab7:shopping_cart' %}">🛒 Корзина</a>
+            <a href="{% url 'lab7:message_board' %}">💬 Сообщения</a>
+            <a href="{% url 'lab6:lab6_home' %}">← К лабе 6</a>
+            <a href="{% url 'index' %}">🏠 На главную</a>
+        </div>
+    </div>
+</body>
+</html>
